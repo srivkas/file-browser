@@ -1,5 +1,6 @@
 import { useRef, type ChangeEvent } from 'react';
 import { canPickDirectory, pickDirectory } from '../lib/directory';
+import { CHOOSE_FOLDER_LABEL } from '../lib/format';
 import { buildTree, type DirNode } from '../lib/tree';
 
 interface Props {
@@ -32,7 +33,7 @@ export function FolderPicker({ onPick }: Props) {
   return (
     <>
       <button type="button" className="button" onClick={handleClick}>
-        Choose folder
+        {CHOOSE_FOLDER_LABEL}
       </button>
       <input ref={inputRef} type="file" hidden onChange={handleInputChange} {...{ webkitdirectory: '' }} />
     </>

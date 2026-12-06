@@ -1,3 +1,4 @@
+import type { ImageDimensions } from './image';
 import type { RelativeTime } from './time';
 
 const UNITS = ['B', 'KB', 'MB', 'GB', 'TB'];
@@ -45,11 +46,14 @@ export function extension(name: string): string {
   return dot > 0 ? name.slice(dot + 1).toLowerCase() : '';
 }
 
+/** Shown when a value can't be found out. */
+const UNKNOWN = 'Unknown';
+
 /** Human-readable type: the browser's MIME type, else the extension. */
 export function fileType(file: File): string {
   if (file.type) return file.type;
   const ext = extension(file.name);
-  return ext ? `.${ext} file` : 'Unknown';
+  return ext ? `.${ext} file` : UNKNOWN;
 }
 
 export const PREVIEW_TITLE = 'Preview';
@@ -96,3 +100,36 @@ export const BREADCRUMB_LABEL = 'File location';
 
 /** Shown between two folders in the breadcrumb. */
 export const BREADCRUMB_SEPARATOR = '/';
+
+const DETAIL_LABELS = {
+  size: 'Size',
+  type: 'Type',
+  modified: 'Modified',
+  lines: 'Lines',
+  words: 'Words',
+  dimensions: 'Dimensions',
+} as const;
+
+/** Name of a row in the file's details. */
+export function formatDetailLabel(kind: keyof typeof DETAIL_LABELS): string {
+  return DETAIL_LABELS[kind];
+}
+
+/** "640 × 480 px", or "Unknown" when the size couldn't be read. */
+export function formatDimensions(dimensions: ImageDimensions | null): string {
+  return dimensions ? `${dimensions.width} × ${dimensions.height} px` : UNKNOWN;
+}
+
+const IMAGE_TEXT = {
+  loading: 'Loading image…',
+  'exif-title': 'EXIF',
+  'no-exif': 'No EXIF data.',
+} as const;
+
+/** Text of an image's details: its loading message, EXIF heading, and the message when it has no EXIF. */
+export function formatImageText(kind: keyof typeof IMAGE_TEXT): string {
+  return IMAGE_TEXT[kind];
+}
+
+/** Label of the button that opens a folder. */
+export const CHOOSE_FOLDER_LABEL = 'Choose folder';

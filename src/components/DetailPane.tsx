@@ -1,6 +1,16 @@
 import { Fragment, useEffect, useState } from 'react';
 import type { DirNode, FileNode } from '../lib/tree';
-import { fileType, formatBytes, formatDate, formatLineCount, formatRelativeTime, formatWordCount } from '../lib/format';
+import {
+  fileType,
+  formatBytes,
+  formatDate,
+  formatDetailLabel,
+  formatDimensions,
+  formatImageText,
+  formatLineCount,
+  formatRelativeTime,
+  formatWordCount,
+} from '../lib/format';
 import { relativeTime } from '../lib/time';
 import { isImage, readExif, readImageDimensions, type ExifRow, type ImageDimensions } from '../lib/image';
 import { canCountLines, countLines } from '../lib/text';
@@ -15,11 +25,11 @@ export function DetailPane({ node, root }: { node: FileNode; root: DirNode }) {
       <Breadcrumb path={node.path} />
       <h2 className="details-title">{file.name}</h2>
       <dl className="props">
-        <dt>Size</dt>
+        <dt>{formatDetailLabel('size')}</dt>
         <dd>{formatBytes(file.size)}</dd>
-        <dt>Type</dt>
+        <dt>{formatDetailLabel('type')}</dt>
         <dd>{fileType(file)}</dd>
-        <dt>Modified</dt>
+        <dt>{formatDetailLabel('modified')}</dt>
         {/* key re-reads "now" when the selection changes */}
         <ModifiedDate key={node.path} timestamp={file.lastModified} />
         {/* key resets the counts when the selection changes */}
@@ -63,9 +73,9 @@ function TextCounts({ file }: { file: File }) {
   if (counts === null) return null;
   return (
     <>
-      <dt>Lines</dt>
+      <dt>{formatDetailLabel('lines')}</dt>
       <dd>{formatLineCount(counts.lines)}</dd>
-      <dt>Words</dt>
+      <dt>{formatDetailLabel('words')}</dt>
       <dd>{formatWordCount(counts.words)}</dd>
     </>
   );
@@ -92,16 +102,16 @@ function ImageDetails({ file }: { file: File }) {
     };
   }, [file]);
 
-  if (!info) return <p className="muted">Loading image…</p>;
+  if (!info) return <p className="muted">{formatImageText('loading')}</p>;
 
   return (
     <>
       <img className="preview" src={info.url} alt={file.name} />
       <dl className="props">
-        <dt>Dimensions</dt>
-        <dd>{info.dimensions ? `${info.dimensions.width} × ${info.dimensions.height} px` : 'Unknown'}</dd>
+        <dt>{formatDetailLabel('dimensions')}</dt>
+        <dd>{formatDimensions(info.dimensions)}</dd>
       </dl>
-      <h3 className="section-title">EXIF</h3>
+      <h3 className="section-title">{formatImageText('exif-title')}</h3>
       {info.exif.length > 0 ? (
         <dl className="props">
           {info.exif.map(([label, value]) => (
@@ -112,7 +122,7 @@ function ImageDetails({ file }: { file: File }) {
           ))}
         </dl>
       ) : (
-        <p className="muted">No EXIF data.</p>
+        <p className="muted">{formatImageText('no-exif')}</p>
       )}
     </>
   );

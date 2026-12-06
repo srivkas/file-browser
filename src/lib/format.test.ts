@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
+  CHOOSE_FOLDER_LABEL,
   extension,
   fileType,
   formatBytes,
+  formatDetailLabel,
+  formatDimensions,
+  formatImageText,
   formatImagePlaceholder,
   formatLineCount,
   formatPreviewMessage,
@@ -96,5 +100,40 @@ describe('formatTreeFilter', () => {
     expect(formatTreeFilter('placeholder')).toBe('Filter');
     expect(formatTreeFilter('label')).toBe('Filter files');
     expect(formatTreeFilter('no-match')).toBe('No files match.');
+  });
+});
+
+describe('formatDetailLabel', () => {
+  it('names the rows of the file details', () => {
+    expect(formatDetailLabel('size')).toBe('Size');
+    expect(formatDetailLabel('type')).toBe('Type');
+    expect(formatDetailLabel('modified')).toBe('Modified');
+    expect(formatDetailLabel('lines')).toBe('Lines');
+    expect(formatDetailLabel('words')).toBe('Words');
+    expect(formatDetailLabel('dimensions')).toBe('Dimensions');
+  });
+});
+
+describe('formatDimensions', () => {
+  it('shows width × height in pixels', () => {
+    expect(formatDimensions({ width: 640, height: 480 })).toBe('640 × 480 px');
+  });
+
+  it('says Unknown when the size could not be read', () => {
+    expect(formatDimensions(null)).toBe('Unknown');
+  });
+});
+
+describe('formatImageText', () => {
+  it('gives the loading message, EXIF heading and no-EXIF message', () => {
+    expect(formatImageText('loading')).toBe('Loading image…');
+    expect(formatImageText('exif-title')).toBe('EXIF');
+    expect(formatImageText('no-exif')).toBe('No EXIF data.');
+  });
+});
+
+describe('CHOOSE_FOLDER_LABEL', () => {
+  it('labels the folder button', () => {
+    expect(CHOOSE_FOLDER_LABEL).toBe('Choose folder');
   });
 });
