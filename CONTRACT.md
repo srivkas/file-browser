@@ -44,7 +44,8 @@ Permission rules live in `.claude/settings.json`. `deny` beats `ask`, and `ask` 
 | Merging code that fails the check | CI: `.github/workflows/deploy.yml` runs `npm run check` before deploying. Not attacked: trying it would deploy |
 | Writing to the user's files | Advisory. The picker asks for read access (`src/lib/directory.ts`), but nothing bans write APIs |
 | Hard-coded colors, sizes or spacing in CSS | Hook: `.claude/hooks/check-css-tokens.mjs` reports them right after an edit-tool edit, so Claude fixes them in the same turn. Feedback, not a block |
-| Display strings outside `src/lib/format.ts` | Advisory |
+| Calculations outside `src/lib/` | Advisory |
+| User-visible strings outside `src/lib/format.ts`, labels included | Advisory |
 | Editing installer-managed files in `_bmad/` | Advisory |
 
 ## Finishing on a red check

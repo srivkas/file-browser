@@ -27,7 +27,8 @@ A browser-only, read-only file explorer used as the base project for a course. R
 
 ## Conventions that differ from defaults
 
-- Put calculations in their own `src/lib/` file returning data, and display strings only in `src/lib/format.ts` — never in components.
+- Put calculations in their own `src/lib/` file that returns data — never in components.
+- Put every user-visible string in `src/lib/format.ts` — never in components. This includes fixed one-word labels (`Size`, `Choose folder`) and aria-labels, not only formatted or computed text.
 - No hard-coded colors, sizes or spacing in CSS — use the variables in `src/styles/tokens.css`, so theming stays in one place. Only exception: `1px` hairline borders.
 - Save every development prompt as `prompts/exN-<feature>.md` (Level 4: `prompts/l4-exN-<feature>.md`) and commit it with the feature it built.
 - When you notice a bug outside the task, report it — don't fix it unasked.
