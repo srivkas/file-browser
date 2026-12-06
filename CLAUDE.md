@@ -44,6 +44,8 @@ A browser-only, read-only file explorer used as the base project for a course. R
 - After three red checks in a row on the same problem, stop and report what you tried, instead of trying again.
 - When you add or change a rule, permission or hook, update `CONTRACT.md`, which names who enforces each rule.
 
+- Agent teams are on for this project (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` in `.claude/settings.json`), so a helper given a name starts as a teammate that stays alive. Turn the switch off (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=0`) for one-shot delegation, and always for BMAD stories: a story is coded by a fresh subagent that gets only its spec (`.claude/rules/bmad-stories.md`), not by a teammate that keeps the conversation.
+
 ## Picking a tool for unattended work
 
 Start with the lightest row that fits. Costs are from this repo's own Level 7 runs (`notes/l7-ex*.md`).
