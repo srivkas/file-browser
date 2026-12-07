@@ -46,6 +46,7 @@ A browser-only, read-only file explorer used as the base project for a course. R
 - When you add or change a rule, permission or hook, update `CONTRACT.md`, which names who enforces each rule.
 
 - Agent teams are on for this project (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` in `.claude/settings.json`), so a helper given a name starts as a teammate that stays alive. Turn the switch off (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=0`) for one-shot delegation, and always for BMAD stories: a story is coded by a fresh subagent that gets only its spec (`.claude/rules/bmad-stories.md`), not by a teammate that keeps the conversation.
+- Split team work by lane, never by feature: two teammates building whole features end to end both edit `format.ts` and `DetailPane.tsx`. Give each teammate one lane from `.claude/agents/`, and put the interfaces between lanes in the tasks.
 
 ## Picking a tool for unattended work
 
