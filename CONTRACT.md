@@ -61,6 +61,7 @@ Permission rules live in `.claude/settings.json`. `deny` beats `ask`, and `ask` 
 | --- | --- |
 | A teammate edits only the files its lane owns: `lib-dev` the logic in `src/lib/`, `ui-dev` `src/components/` and `format.ts`, `style-dev` `app.css`. The lead keeps the shared files | Advisory. The lanes are written in `.claude/agents/*.md`. Teammates share one working tree and nothing locks a file |
 | A teammate that needs a change in another lane messages that lane's owner instead of making it | Advisory, in the same agent files |
+| A teammate doesn't go idle while `npm run check` is red | Hook: `.claude/hooks/teammate-idle-check.mjs` on `TeammateIdle` keeps it working with the failure, twice, then lets it go idle so it can report. Each decision is in the audit log with the teammate's name |
 
 ## Audit
 
