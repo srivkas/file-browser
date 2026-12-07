@@ -8,12 +8,14 @@ import {
   formatDimensions,
   formatImageText,
   formatLineCount,
+  formatReadingTime,
   formatRelativeTime,
   formatWordCount,
 } from '../lib/format';
 import { relativeTime } from '../lib/time';
 import { isImage, readExif, readImageDimensions, type ExifRow, type ImageDimensions } from '../lib/image';
 import { canCountLines, countLines } from '../lib/text';
+import { readingMinutes } from '../lib/reading';
 import { countWords } from '../lib/words';
 import { Breadcrumb } from './Breadcrumb';
 import { TextPreview } from './TextPreview';
@@ -77,6 +79,8 @@ function TextCounts({ file }: { file: File }) {
       <dd>{formatLineCount(counts.lines)}</dd>
       <dt>{formatDetailLabel('words')}</dt>
       <dd>{formatWordCount(counts.words)}</dd>
+      <dt>{formatDetailLabel('reading-time')}</dt>
+      <dd className="reading-time">{formatReadingTime(readingMinutes(counts.words))}</dd>
     </>
   );
 }

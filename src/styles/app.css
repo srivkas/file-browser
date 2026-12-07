@@ -45,6 +45,7 @@ body {
 .detail-pane { flex: 1; overflow: auto; padding: var(--space-4); }
 
 .empty, .muted { color: var(--color-muted); }
+.reading-time { color: var(--color-muted); font-size: var(--font-size-sm); }
 
 /* Tree */
 .tree-filter {

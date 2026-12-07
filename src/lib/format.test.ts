@@ -10,6 +10,7 @@ import {
   formatImagePlaceholder,
   formatLineCount,
   formatPreviewMessage,
+  formatReadingTime,
   formatTreeAction,
   formatTreeFilter,
   formatRelativeTime,
@@ -72,6 +73,14 @@ describe('formatLineCount', () => {
   });
 });
 
+describe('formatReadingTime', () => {
+  it('says Under a minute for 0, and "n min read" otherwise', () => {
+    expect(formatReadingTime(0)).toBe('Under a minute');
+    expect(formatReadingTime(1)).toBe('1 min read');
+    expect(formatReadingTime(12)).toBe('12 min read');
+  });
+});
+
 describe('formatPreviewMessage', () => {
   it('one line per preview state', () => {
     expect(formatPreviewMessage('loading')).toBe('Loading…');
@@ -110,6 +119,7 @@ describe('formatDetailLabel', () => {
     expect(formatDetailLabel('modified')).toBe('Modified');
     expect(formatDetailLabel('lines')).toBe('Lines');
     expect(formatDetailLabel('words')).toBe('Words');
+    expect(formatDetailLabel('reading-time')).toBe('Reading time');
     expect(formatDetailLabel('dimensions')).toBe('Dimensions');
   });
 });

@@ -41,6 +41,11 @@ export function formatWordCount(count: number): string {
   return count.toLocaleString('en-US');
 }
 
+/** "Under a minute", "1 min read", "5 min read". */
+export function formatReadingTime(minutes: number): string {
+  return minutes < 1 ? 'Under a minute' : `${minutes} min read`;
+}
+
 export function extension(name: string): string {
   const dot = name.lastIndexOf('.');
   return dot > 0 ? name.slice(dot + 1).toLowerCase() : '';
@@ -107,6 +112,7 @@ const DETAIL_LABELS = {
   modified: 'Modified',
   lines: 'Lines',
   words: 'Words',
+  'reading-time': 'Reading time',
   dimensions: 'Dimensions',
 } as const;
 
