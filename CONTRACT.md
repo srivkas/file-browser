@@ -55,6 +55,13 @@ Permission rules live in `.claude/settings.json`. `deny` beats `ask`, and `ask` 
 | Claude doesn't call a task done while `npm run check` is red | Advisory. `.claude/hooks/stop-check.mjs` enforces it, but it isn't wired in: the owner found a full check at the end of every turn too much. It was wired for the exercise 6 run, then removed |
 | After three red checks in a row on the same problem, Claude stops and reports what it tried | Advisory. Wired in, `stop-check.mjs` sends Claude back twice, then lets the turn end |
 
+## Agent teams
+
+| Rule | Enforcer |
+| --- | --- |
+| A teammate edits only the files its lane owns: `lib-dev` the logic in `src/lib/`, `ui-dev` `src/components/` and `format.ts`, `style-dev` `app.css`. The lead keeps the shared files | Advisory. The lanes are written in `.claude/agents/*.md`. Teammates share one working tree and nothing locks a file |
+| A teammate that needs a change in another lane messages that lane's owner instead of making it | Advisory, in the same agent files |
+
 ## Audit
 
 Every tool call and every session start is logged to `logs/agent-audit.jsonl`, including calls that failed and calls a guard blocked. Each line has the same fields: `time`, `session`, `event`, `tool`, `target`, `outcome` (`ok`, `failed` or `blocked`) and `reason`. Written by `.claude/hooks/audit-log.mjs` and the two guards, through `.claude/hooks/audit-file.mjs`. It records commands and paths, never file contents. Calls the permission rules or the owner refused aren't logged.
